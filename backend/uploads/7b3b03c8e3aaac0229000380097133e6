@@ -1,0 +1,79 @@
+from weasyprint import HTML
+
+# Content for the technical documentation test file
+html_content = """
+<html>
+<head>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+            background-color: #ffffff;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            direction: rtl; /* Setting text direction for Hebrew context */
+        }
+        .header {
+            background-color: #4a90e2;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        h1 { margin: 0; font-size: 24pt; }
+        h2 { color: #4a90e2; border-bottom: 2px solid #4a90e2; padding-bottom: 5px; }
+        .data-box {
+            background-color: #f4f7f6;
+            border-right: 5px solid #4a90e2;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 9pt;
+            text-align: center;
+            color: #777;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>מדריך טכני: מערכת Nexus-7</h1>
+        <p>מסמך בדיקה עבור AI-DOC-HELPER</p>
+    </div>
+
+    <h2>1. סקירת מערכת</h2>
+    <p>מערכת Nexus-7 היא פלטפורמה מתקדמת לניהול נתונים מבוזרים. המערכת עושה שימוש בפרוטוקול עיבוד ייחודי שפותח ב<b>מעבדת הבינה של נעמה</b>.</p>
+
+    <div class="data-box">
+        <strong>נתונים טכניים למבחן:</strong>
+        <ul>
+            <li><strong>קוד אבטחה ראשי:</strong> NX-99</li>
+            <li><strong>טמפרטורת עבודה אופטימלית:</strong> 18.5 מעלות צלזיוס</li>
+            <li><strong>זמן גיבוי נתונים:</strong> 12 דקות בדיוק</li>
+            <li><strong>שם השרת המרכזי:</strong> "הצוק הכחול" (Blue Cliff)</li>
+        </ul>
+    </div>
+
+    <h2>2. נהלי תחזוקה</h2>
+    <p>בכל מקרה של חריגה בביצועים, יש לבצע "איפוס קר" (Cold Reset) על ידי לחיצה על כפתור ה-F12 שלוש פעמים ברציפות. אם הנורה הירוקה מהבהבת בכתום, סימן שיש לעדכן את גרסת הקושחה לגרסה 4.2.1.</p>
+
+    <h2>3. תמיכה וקשר</h2>
+    <p>לשאלות נוספות וסיוע טכני, ניתן לפנות למחלקת הפיתוח במייל: <strong>dev-test@naama-projects.co.il</strong></p>
+
+    <div class="footer">
+        נכתב לצורך בדיקת מערכת RAG - אפריל 2026
+    </div>
+</body>
+</html>
+"""
+
+# Generate the PDF
+output_path = 'nexus7_technical_guide.pdf'
+HTML(string=html_content).write_pdf(output_path)

@@ -1,0 +1,126 @@
+public class countdown {
+
+    public static void main(String[] args) {
+        countdown game = new countdown();
+        // המערך שניתן
+        int[] numbers = {9, 4, 1, 50, 25, 6, 29, 43, 134, 812};
+
+        // 1. בדיקה עבור 191
+        System.out.println("Result for 191: " + game.countdown(numbers, 191));
+
+        // 2. בדיקה עבור 4915
+        System.out.println("Result for 4915: " + game.countdown(numbers, 4915));
+
+        // 3. בדיקה עבור 5130
+        System.out.println("Result for 5130: " + game.countdown(numbers, 5130));
+
+        // 4. בדיקה עבור מערך null (עם תוצאה 5002)
+        System.out.println("Result for null: " + game.countdown(null, 5002));
+
+        // 5. בדיקה עבור 16250
+        System.out.println("Result for 16250: " + game.countdown(numbers, 16250));
+    }
+    public String countdown(int[] numbers, int result) {
+        if (numbers == null || numbers.length == 0)
+        {
+            return "no numbers";
+        }
+        //בדיקה האם המספר עצמו קיים במערך
+        for (int i = 0; i < numbers.length; i++)
+        {
+            if (numbers[i] == result)
+            {
+                return result + "=" + numbers[i];
+            }
+        }
+        //בדיקה האם 2 מספרים יחד יוצרים את המספר המבוקש ללא הכפלה או חלוקה ב-1
+        for (int i = 0; i < numbers.length; i++)
+        {
+            for (int j = 0; j < numbers.length; j++)
+            {
+                if (i == j)continue;
+
+                int a= numbers[i];
+                int b= numbers[j];
+
+                if (a+b == result) return result + "=" + a + "+" + b;
+                if (a-b == result) return result + "=" + a + "-" + b;
+                if (a*b == result && a!=1 && b!=1) return result + "=" + a + "*" + b;
+                if (b!=0 && b!=1 && a % b == 0 )
+                {
+                    if (a/b == result )return result + "=" + a + "/" + b;
+                }
+
+
+            }
+        }
+        //בדיקה האם 3 מספרים יחד יוצרים את המספר המבוקש
+        for (int i = 0; i < numbers.length; i++) {
+
+            for (int j = 0; j < numbers.length; j++) {
+
+                if (i == j) continue;
+
+                for (int k = 0; k < numbers.length; k++) {
+
+                    if (k == i || k == j) continue;
+
+                    int a = numbers[i];
+
+                    int b = numbers[j];
+
+                    int c = numbers[k];
+
+
+                    int[] tempResults = {a + b, a - b, a * b, (b != 0 && a % b == 0) ? a / b : -1};
+
+                    String[] operators = {"+", "-", "*", "/"};
+
+                    for (int Index = 0; Index < tempResults.length; Index++) {
+
+                        int res1 = tempResults[Index];
+
+                        if (res1 == -1) continue;
+
+
+                        boolean isTrivial = (operators[Index].equals("*") || operators[Index].equals("/"))
+
+                                && (a == 1 || b == 1);
+
+                        if (isTrivial) continue;
+
+                        String op1 = operators[Index];
+
+                        if (res1 + c == result)
+
+                            return result + " = (" + a + " " + op1 + " " + b + ") + " + c;
+
+
+                        if (res1 - c == result)
+
+                            return result + " = (" + a + " " + op1 + " " + b + ") - " + c;
+
+
+                        if (c != 1 && res1 != 1 && res1 * c == result)
+
+                            return result + " = (" + a + " " + op1 + " " + b + ") * " + c;
+
+
+                        if (c != 0 && c != 1 && res1 % c == 0 && res1 / c == result)
+
+                            return result + " = (" + a + " " + op1 + " " + b + ") / " + c;
+
+                    }
+
+                }
+
+            }
+
+        }
+
+// אם הגענו לסוף כל הלולאות ולא מצאנו פתרון:
+
+        return "no solution for " + result;
+
+    }
+}
